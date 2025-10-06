@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reservations</title>
+</head>
+<body>
+<h1>Reservations List</h1>
+
+<!-- Reservation Form -->
+<form th:action="@{/reservations}" th:object="${reservationForm}" method="post">
+    <label>Guest Name:</label>
+    <input type="text" th:field="*{guestName}" required>
+
+    <label>Check-In:</label>
+    <input type="text" th:field="*{checkInDate}" placeholder="YYYY-MM-DD" required>
+
+    <label>Check-Out:</label>
+    <input type="text" th:field="*{checkOutDate}" placeholder="YYYY-MM-DD" required>
+
+    <button type="submit">Add Reservation</button>
+</form>
+
+<hr>
+
+<!-- Reservation Table -->
+<table border="1">
+    <tr>
+        <th>ID</th><th>Guest</th><th>Check-In</th><th>Check-Out</th>
+    </tr>
+    <tr th:each="res : ${reservations}">
+        <td th:text="${res.reservationId}"></td>
+        <td th:text="${res.guestName}"></td>
+        <td th:text="${res.checkInDate}"></td>
+        <td th:text="${res.checkOutDate}"></td>
+    </tr>
+</table>
+
+<a href="/">Back</a>
+</body>
+</html>
